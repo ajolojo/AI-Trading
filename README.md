@@ -48,12 +48,9 @@ These limit how much you put into any one trade and how much you can lose. **The
 | Cash floor (cash left after any buy) | 20% of account value | `skills/stock-checkup/rules.md` |
 | Single-stock cap | 25% of account value | both `rules.md` files |
 | Index ETF share of invested money | At least 50% | `skills/stock-checkup/rules.md` |
-| Risk per trade | 1% of account value | `skills/breakout-retest/rules.md` | Same risk settings, plus your time zone and earliest entry time. |
-| `skills/liquidity-sweep-model/rules.md` |
-| Total open risk | 2% of account value | `skills/breakout-retest/rules.md` | Same risk settings, plus your time zone and earliest entry time. |
-| `skills/liquidity-sweep-model/rules.md` |
-| Daily / weekly / monthly loss stops | −2% / −4% / −8% | `skills/breakout-retest/rules.md` | Same risk settings, plus your time zone and earliest entry time. |
-| `skills/liquidity-sweep-model/rules.md` |
+| Risk per trade | 1% of account value | `skills/liquidity-sweep-model/rules.md` and `skills/breakout-retest/rules.md` |
+| Total open risk | 2% of account value | `skills/liquidity-sweep-model/rules.md` and `skills/breakout-retest/rules.md` |
+| Daily / weekly / monthly loss stops | −2% / −4% / −8% | `skills/liquidity-sweep-model/rules.md` and `skills/breakout-retest/rules.md` |
 
 Pick numbers you could lose without it hurting. If you're unsure, start with the example or stricter.
 
