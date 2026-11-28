@@ -46,7 +46,7 @@ These limit how much you put into any one trade and how much you can lose. **The
 | Margin | Example (owner's setting) | File |
 |---|---|---|
 | Cash floor (cash left after any buy) | 20% of account value | `skills/stock-checkup/rules.md` |
-| Single-stock cap | 25% of account value | both `rules.md` files |
+| Single-stock cap | 25% of account value | all three `rules.md` files |
 | Index ETF share of invested money | At least 50% | `skills/stock-checkup/rules.md` |
 | Risk per trade | 1% of account value | `skills/liquidity-sweep-model/rules.md` and `skills/breakout-retest/rules.md` |
 | Total open risk | 2% of account value | `skills/liquidity-sweep-model/rules.md` and `skills/breakout-retest/rules.md` |
