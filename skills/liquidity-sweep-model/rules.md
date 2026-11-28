@@ -1,6 +1,6 @@
 # My rules (edit this file)
 
-Your personal settings for the `entry-timing` skill (sweep and breakout-retest setups). **Fill in the "Your setting" column with your own numbers.** The "Example" column shows the repo owner's settings for reference only. The skill never uses the example column.
+Your personal settings for the `liquidity-sweep-model` skill. **Fill in the "Your setting" column with your own numbers.** The "Example" column shows the repo owner's settings for reference only. The skill never uses the example column.
 
 If a required setting is blank, Claude asks you for it before grading and suggests you save it here. It won't assume the example values.
 
@@ -32,21 +32,11 @@ Claude warns you (once per conversation) if a setting looks aggressive: risk per
 
 The skill asks for your recent results (from your journal) before grading, so it can check the loss stops.
 
-## Entry windows
-
-| Setting | Your setting | Example | Notes |
-|---|---|---|---|
-| Your time zone | `` | Central (Houston) | Every time is shown as Eastern (your zone). |
-| Earliest entry | `` | 9:35 AM ET (8:35 AM CT), after the opening 5-minute candle closes | Can't be earlier than 9:35 AM ET. |
-| Trade inside the opening 5-minute range? | No (fixed) | No | Setups only become eligible after a 5-minute close outside the ORB5 high/low. |
-| Setups to use | `` | Both: sweep (A) and breakout-retest (B) | `A`, `B`, or `Both`. |
-
 ## No new entries when
 
 These are part of the model. You can add more.
 
-- Before 9:35 AM ET (8:35 AM CT), or while price is inside the opening 5-minute range.
-- The last 30 minutes before the close.
+- First 15 minutes after the open, or the last 30 minutes before the close.
 - 30 minutes before and after CPI, the jobs report, Fed decisions, or Fed chair speeches.
 - Within 2 trading days of the stock's earnings.
 - Half-days, VIX above 30, or after an opening gap above 3% until the first hour's range is set.
@@ -55,7 +45,7 @@ These are part of the model. You can add more.
 
 | Setting | Your setting | Example |
 |---|---|---|
-| Paper setups before going live (per setup) | `` | 50 each |
+| Paper setups before going live | `` | 50 |
 | Minimum expectancy to go live | `` | +0.2R |
 | Rule-follow rate | `` | At least 90% of trades |
 | First live phase | `` | 30 trades at half your risk per trade |

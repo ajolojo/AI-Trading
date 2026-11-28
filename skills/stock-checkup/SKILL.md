@@ -1,11 +1,11 @@
 ---
 name: stock-checkup
-description: Research one named stock or ETF when the user asks why it moved or whether to buy it. Finds the cause, checks if the business or only the price changed, checks existing exposure, and sizes a small rules-based starter. Not for intraday entry timing (use entry-timing) or simple quote or fact lookups.
+description: Research one named stock or ETF when the user asks why it moved or whether to buy it. Finds the cause, checks if the business or only the price changed, checks existing exposure, and sizes a small rules-based starter. Not for intraday entry timing (use liquidity-sweep-model or breakout-retest) or simple quote or fact lookups.
 ---
 
 # Stock Checkup
 
-Use when the user asks about a specific stock or ETF: "why is X down/up", "what happened to X", "should I buy X", "is X worth buying". Don't use it for a plain quote, a single fact (dividend, market cap), or intraday entry timing; for timing, offer the `entry-timing` skill.
+Use when the user asks about a specific stock or ETF: "why is X down/up", "what happened to X", "should I buy X", "is X worth buying". Don't use it for a plain quote, a single fact (dividend, market cap), or intraday entry timing; for timing, offer the `liquidity-sweep-model` or `breakout-retest` skill.
 
 The user's settings are in `rules.md` next to this file. Read it first.
 
@@ -92,4 +92,4 @@ Write the pre-buy notes from `rules.md`: why, add more if, wrong if, profit targ
 6. **Summary, key risks, what to watch next** (next earnings date, key levels, macro dates).
 7. **Sources** as markdown links for anything from the web.
 
-Keep it scannable: tables for numbers, short sentences. In one line, offer to review an order (following the Safety core) or to run the `entry-timing` check for entry timing.
+Keep it scannable: tables for numbers, short sentences. In one line, offer to review an order (following the Safety core) or to run the `liquidity-sweep-model` or `breakout-retest` check for entry timing.
