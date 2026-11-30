@@ -5,7 +5,7 @@ description: Grade an intraday or swing entry on a named stock or ETF with the l
 
 # Liquidity Sweep Model (v1)
 
-Use when the user asks to grade or find an entry with "the sweep model", an ICT or fair value gap (FVG) setup, or entry timing on a specific stock or ETF. For "why did it move / should I own it", use `stock-checkup` first.
+Use when the user asks to grade or find an entry with "the sweep model", an ICT or fair value gap (FVG) setup, or entry timing on a specific stock or ETF. For "why did it move / should I own it", use `stock-checkup` first. For breakout-and-retest or opening-range setups, use `breakout-retest`. If the user runs both on the same ticker today, flag any level the two read in opposite directions and never present both directions as trades on the same level on the same day.
 
 The user's settings are in `rules.md` next to this file. Read it first.
 

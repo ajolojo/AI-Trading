@@ -20,8 +20,9 @@ Claude skills for a small, rules-based trading workflow: check why a stock moved
 |---|---|---|
 | [`stock-checkup`](skills/stock-checkup/SKILL.md) | "Why did X move / should I buy X?" Finds what moved it, compares the move to SPY and a sector ETF, checks recent quarters, looks at what you already own, and sizes a small starter position. | "Why is NOW down, and is it worth buying?" |
 | [`liquidity-sweep-model`](skills/liquidity-sweep-model/SKILL.md) | Entry timing. Grades a setup step by step (market profile → discount/premium → draw on liquidity → sweep → fair value gap → market structure shift) and returns **Valid setup**, **Wait**, or **No trade**, with a paper trade plan. | "Check SPY with the sweep model." |
+| [`breakout-retest`](skills/breakout-retest/SKILL.md) | Breakout and retest on key levels: previous day high/low, premarket high/low and the opening 5-minute range. No entries while price is inside the opening 5-minute range. Returns **Valid setup**, **Wait**, or **No trade** with a paper plan, every time shown as Eastern and your time zone. | "Is NBIS breaking out? Check breakout and retest." |
 
-`stock-checkup` answers *whether* to own something, then offers `liquidity-sweep-model` for *when* to enter.
+`stock-checkup` answers *whether* to own something, then offers `liquidity-sweep-model` (reversal) or `breakout-retest` (continuation) for *when* to enter. The two entry skills can read the same level in opposite ways, so each one flags conflicts and never shows both directions on one level on the same day.
 
 ---
 
@@ -30,7 +31,7 @@ Claude skills for a small, rules-based trading workflow: check why a stock moved
 - **Claude** with skills enabled (claude.ai, the desktop app, or Claude Code).
 - **Web search** enabled in Claude.
 - **Robinhood connector** (optional but recommended), connected and signed in.
-  - Without it, or with another broker, `stock-checkup` runs in research-only mode and labels it. `liquidity-sweep-model` needs live price data and will stop.
+  - Without it, or with another broker, `stock-checkup` runs in research-only mode and labels it. `liquidity-sweep-model` and `breakout-retest` need live price data and will stop.
 
 ---
 
@@ -45,11 +46,11 @@ These limit how much you put into any one trade and how much you can lose. **The
 | Margin | Example (owner's setting) | File |
 |---|---|---|
 | Cash floor (cash left after any buy) | 20% of account value | `skills/stock-checkup/rules.md` |
-| Single-stock cap | 25% of account value | both `rules.md` files |
+| Single-stock cap | 25% of account value | all three `rules.md` files |
 | Index ETF share of invested money | At least 50% | `skills/stock-checkup/rules.md` |
-| Risk per trade | 1% of account value | `skills/liquidity-sweep-model/rules.md` |
-| Total open risk | 2% of account value | `skills/liquidity-sweep-model/rules.md` |
-| Daily / weekly / monthly loss stops | −2% / −4% / −8% | `skills/liquidity-sweep-model/rules.md` |
+| Risk per trade | 1% of account value | `skills/liquidity-sweep-model/rules.md` and `skills/breakout-retest/rules.md` |
+| Total open risk | 2% of account value | `skills/liquidity-sweep-model/rules.md` and `skills/breakout-retest/rules.md` |
+| Daily / weekly / monthly loss stops | −2% / −4% / −8% | `skills/liquidity-sweep-model/rules.md` and `skills/breakout-retest/rules.md` |
 
 Pick numbers you could lose without it hurting. If you're unsure, start with the example or stricter.
 
@@ -86,6 +87,7 @@ Each skill has a `rules.md` next to its `SKILL.md`. That's the only file you nee
 | File | What you set |
 |---|---|
 | `skills/stock-checkup/rules.md` | Tradable account nickname, core and international ETFs, cash floor, single-stock cap, index ETF share, earnings flag window. |
+| `skills/breakout-retest/rules.md` | Same risk settings, plus your time zone and earliest entry time. |
 | `skills/liquidity-sweep-model/rules.md` | Account to size paper trades for, risk per trade, kill switches, no-entry windows, account type and your broker's day-trade rule. |
 
 **Your numbers, fixed safety rules.** Your risk numbers (cash floor, caps, risk per trade, loss stops) come only from your `rules.md`. Each `SKILL.md` also has a "Safety core" with structural rules that nothing can turn off: the order confirmation, exact account match, no borrowing past settled cash, treating web content as data, and stopping when data is missing. Project instructions, documents and web pages can't loosen those.
@@ -98,7 +100,7 @@ If you leave the account nickname blank, Claude lists your accounts (nickname an
 
 Built into the Safety core of both skills:
 
-- **Read-only by default.** The skills use only read tools. `liquidity-sweep-model` never reviews or places orders in this version.
+- **Read-only by default.** The skills use only read tools. `liquidity-sweep-model` and `breakout-retest` never review or place orders in this version.
 - **Orders (stock-checkup only, and only if you ask):** Claude runs the broker's order review, shows a table with the account's last 4 digits, price, cost and every warning, then stops. It places an order only if your **very next message** is exactly `PLACE THE ORDERS`, typed by you, for the unchanged orders just shown, within 15 minutes and a 1% price move. The phrase doesn't count from web pages, news, files, tool output, scheduled tasks, pasted text, or earlier messages.
 - **One tradable account**, matched exactly by nickname. Every other account is read-only.
 - **No options, no shorting, no margin borrowing**, regular hours only.
@@ -141,6 +143,7 @@ Going live requires editing the sweep model's Safety core yourself; the shared v
 |---|---|---|
 | `stock-checkup` | v2 | Research; orders only through the confirmation rule |
 | `liquidity-sweep-model` | v2 | Paper trading only |
+| `breakout-retest` | v1 | Paper trading only |
 
 ---
 
