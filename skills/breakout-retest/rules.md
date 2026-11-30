@@ -37,14 +37,14 @@ The skill asks for your recent results (from your journal) before grading, so it
 | Setting | Your setting | Example | Notes |
 |---|---|---|---|
 | Your time zone | `` | Central (Houston) | Every time is shown as Eastern (your zone). |
-| Earliest entry | `` | 9:35 AM ET (8:35 AM CT), after the opening 5-minute candle closes | Can't be earlier than 9:35 AM ET. |
-| Trade inside the opening 5-minute range? | No (fixed) | No | Setups only become eligible after a 5-minute close outside the ORB5 high/low. |
+| Earliest entry | `` | 9:45 AM ET (8:45 AM CT), after the opening 15-minute range is set | Can't be earlier than 9:45 AM ET. |
+| Trade inside the opening 15-minute range? | No (fixed) | No | Setups only become eligible after a 5-minute close outside the ORB15 high/low. |
 
 ## No new entries when
 
 These are part of the model. You can add more.
 
-- Before 9:35 AM ET (8:35 AM CT), or while price is inside the opening 5-minute range.
+- Before 9:45 AM ET (8:45 AM CT), or while price is inside the opening 15-minute range.
 - The last 30 minutes before the close.
 - 30 minutes before and after CPI, the jobs report, Fed decisions, or Fed chair speeches.
 - Within 2 trading days of the stock's earnings.
