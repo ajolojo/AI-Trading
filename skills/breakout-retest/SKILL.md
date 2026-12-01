@@ -73,12 +73,13 @@ The two skills can read the same level in opposite ways (a wick through a level 
 ## 6. Output format
 1. **Verdict:** **Valid setup**, **Wait** (name the missing step and exact trigger level), or **No trade** (name the failed rule).
 2. **Levels table:** PDH, PDL, PMH, PML, ORB15 high, ORB15 low — exact price, time set in ET (user's zone), and **status**: inside range / broke out awaiting retest / retesting now / failed or choppy. Mark wick probe vs full close.
-3. **Checklist table** (Step | Rule | Live reading | Pass/Fail): ORB15 filter, breakout close, volume, retest and confirmation, 2R, size (raw and capped), no-entry windows, loss limits, account type.
-4. For any active or forming setup: **Direction, Trigger / retest zone, Invalidation / stop, Targets (next key levels), Risk/reward**, and paper size in shares and $ risk. In a cash account, bearish setups are warning signals only.
-5. **Low-probability flags:** extended from the level, choppy overlap at the open, inside the ORB15 range, counter-trend, clustered levels, thin volume, news or earnings.
-6. Label every number as live, intraday, after-hours, or your calculation/estimate.
-7. End with: short summary, key risks, what to watch next, and "Log this in your paper-trade journal."
-8. Never review or place an order from this skill.
+3. **Chart (always, for whichever ticker was checked):** draw a chart of today's 5-minute candles (include premarket bars when available, shaded lighter) with times on the x-axis in the user's time zone from `rules.md`. Draw every marked level as a labeled horizontal line with its price: PDH, PMH and ORB15 high in green tones; PDL, PML and ORB15 low in red tones; targets as dashed gray lines. Levels outside the visible price range get an arrow label at the top or bottom edge. Shade the ORB15 range (9:30–9:45 AM ET) as a light box labeled "no-trade zone". Mark, when they exist: the breakout candle ("Breakout" + time), the retest/confirmation candle ("Retest" + time), and the retest zone. For a forming setup, add the paper entry, stop and first target as short labeled lines on the right edge. Add a short legend. Use real fetched bars only; if bars are missing, say so and draw the levels without candles. Prefer an inline visual when the client supports one; otherwise render a PNG (for example with matplotlib) and send it as a file. Keep labels from overlapping. The chart shows what has happened, not a forecast; the trigger rules above still decide the verdict.
+4. **Checklist table** (Step | Rule | Live reading | Pass/Fail): ORB15 filter, breakout close, volume, retest and confirmation, 2R, size (raw and capped), no-entry windows, loss limits, account type.
+5. For any active or forming setup: **Direction, Trigger / retest zone, Invalidation / stop, Targets (next key levels), Risk/reward**, and paper size in shares and $ risk. In a cash account, bearish setups are warning signals only.
+6. **Low-probability flags:** extended from the level, choppy overlap at the open, inside the ORB15 range, counter-trend, clustered levels, thin volume, news or earnings.
+7. Label every number as live, intraday, after-hours, or your calculation/estimate.
+8. End with: short summary, key risks, what to watch next, and "Log this in your paper-trade journal."
+9. Never review or place an order from this skill.
 
 ## Validation plan
 - Paper trade the number of setups in `rules.md` (default 50), each meeting every rule. Log: date, ticker, direction, level broken, breakout time, retest time, entry, stop, target, planned R, result R, exit reason, rule breaks.
